@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내일이었던 날들 — 미술팀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header id="header">
+    <button id="sidebar-toggle" aria-label="사이드바 토글">
+      <span></span><span></span><span></span>
+    </button>
+    <div id="header-title">
+      <h1>내일이었던 날들</h1>
+      <span>미술팀 관리 도구</span>
+    </div>
+  </header>
+
+  <!-- ===== APP LAYOUT ===== -->
+  <div id="app">
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div id="sidebar-header">씬 목록</div>
+      <nav id="scene-list"></nav>
+    </aside>
+
+    <!-- Sidebar overlay (mobile) -->
+    <div id="sidebar-overlay"></div>
+
+    <!-- Main content -->
+    <main id="main">
+
+      <!-- Scene title -->
+      <div id="scene-header">
+        <h2 id="scene-title"></h2>
+      </div>
+
+      <!-- Tabs -->
+      <div id="tabs">
+        <button class="tab-btn active" data-tab="costume">의상</button>
+        <button class="tab-btn" data-tab="props">소품</button>
+        <button class="tab-btn" data-tab="board">레퍼런스 보드</button>
+      </div>
+
+      <!-- Tab: Costume -->
+      <div id="tab-costume" class="tab-content active">
+        <div class="list-toolbar">
+          <button class="btn-add" id="costume-add-btn">+ 인물 추가</button>
+        </div>
+        <div id="costume-list" class="item-list"></div>
+      </div>
+
+      <!-- Tab: Props -->
+      <div id="tab-props" class="tab-content">
+        <div class="list-toolbar">
+          <button class="btn-add" id="props-add-btn">+ 소품 추가</button>
+        </div>
+        <div id="props-list" class="item-list"></div>
+      </div>
+
+      <!-- Tab: Reference Board -->
+      <div id="tab-board" class="tab-content">
+        <div id="board-toolbar">
+          <button class="board-tool-btn" id="board-add-url-btn">🔗 URL 추가</button>
+          <label class="board-tool-btn" id="board-upload-label">
+            📁 파일 업로드
+            <input type="file" id="board-file-input" accept="image/*" multiple style="display:none" />
+          </label>
+          <div class="board-tool-sep"></div>
+          <button class="board-tool-btn" id="board-fit-btn">⊞ 전체 보기</button>
+          <button class="board-tool-btn danger" id="board-clear-btn">🗑 초기화</button>
+          <div class="board-zoom-display">
+            <span id="board-zoom-label">100%</span>
+          </div>
+        </div>
+        <div id="board-container">
+          <div id="board-world">
+            <svg id="board-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <!-- Drop hint -->
+          <div id="board-drop-hint">이미지를 여기에 드래그하거나 위 버튼을 사용하세요</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== IMAGE MODAL ===== -->
+  <div id="img-modal" class="hidden">
+    <div id="img-modal-backdrop"></div>
+    <div id="img-modal-inner">
+      <img id="img-modal-img" src="" alt="레퍼런스 이미지" />
+      <button id="img-modal-close">✕</button>
+    </div>
+  </div>
+
+  <!-- ===== DIALOGS ===== -->
+
+  <!-- URL Input Dialog -->
+  <div id="url-dialog" class="dialog-overlay hidden">
+    <div class="dialog-box">
+      <h3>이미지 URL 추가</h3>
+      <input type="url" id="url-dialog-input" placeholder="https://example.com/image.jpg" />
+      <div class="dialog-actions">
+        <button class="btn-secondary" id="url-dialog-cancel">취소</button>
+        <button class="btn-primary" id="url-dialog-confirm">추가</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Item Image Dialog -->
+  <div id="item-img-dialog" class="dialog-overlay hidden">
+    <div class="dialog-box">
+      <h3 id="item-img-dialog-title">레퍼런스 이미지</h3>
+      <div class="item-img-options">
+        <label class="btn-secondary upload-label">
+          📁 파일에서 업로드
+          <input type="file" id="item-img-file" accept="image/*" style="display:none" />
+        </label>
+        <span>또는</span>
+        <input type="url" id="item-img-url" placeholder="이미지 URL 입력" />
+      </div>
+      <div id="item-img-preview-wrap" class="hidden">
+        <img id="item-img-preview" src="" alt="미리보기" />
+        <button id="item-img-remove">이미지 제거</button>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn-secondary" id="item-img-cancel">취소</button>
+        <button class="btn-primary" id="item-img-confirm">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Dialog -->
+  <div id="confirm-dialog" class="dialog-overlay hidden">
+    <div class="dialog-box">
+      <p id="confirm-dialog-msg"></p>
+      <div class="dialog-actions">
+        <button class="btn-secondary" id="confirm-cancel">취소</button>
+        <button class="btn-danger" id="confirm-ok">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
